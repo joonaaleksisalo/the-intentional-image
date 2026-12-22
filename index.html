@@ -69,7 +69,6 @@
   .ticker-group{display:flex; flex:0 0 auto; align-items:center;}
   .ticker-copy{flex:0 0 auto; padding:0 1.5rem; color:#c5e86c; font-size:12px; font-weight:600; white-space:nowrap;}
   .ticker-copy .details-separator{margin:0 .9375em;}
-  .ticker-copy [data-gumroad-field="price"]::after{content:" USD";}
   .purchase-ticker:hover .ticker-track{animation-play-state:paused;}
   @keyframes ticker-scroll{to{transform:translateX(-50%);}}
   .visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
@@ -355,7 +354,7 @@
     </div>
   </div>
 </section>
-<a href="https://gumroad.com/checkout?product=bogqv&amp;quantity=1" class="btn-buy sticky-buy" aria-hidden="true" tabindex="-1"><span class="sticky-buy-details"><span class="sticky-buy-price"><span class="sticky-buy-price-desktop"><span data-gumroad-field="price">$24</span>&nbsp;USD, yours forever</span><span class="sticky-buy-price-mobile"><span data-gumroad-field="price">$24</span>&nbsp;USD (+VAT)</span></span><span class="sticky-buy-meta"><span class="sticky-buy-meta-desktop">+VAT at checkout <span aria-hidden="true">·</span> 7-day money-back guarantee</span><span class="sticky-buy-meta-mobile">Instant PDF download <span aria-hidden="true">·</span> 7-day money-back guarantee</span></span></span><span class="sticky-buy-label sticky-buy-label-desktop">Buy for&nbsp;<span data-gumroad-field="price">$24</span>&nbsp;USD</span><span class="sticky-buy-label sticky-buy-label-mobile">Buy now</span></a>
+<a href="https://gumroad.com/checkout?product=bogqv&amp;quantity=1" class="btn-buy sticky-buy" aria-hidden="true" tabindex="-1"><span class="sticky-buy-details"><span class="sticky-buy-price"><span class="sticky-buy-price-desktop"><span data-gumroad-field="price">$24</span>, yours forever</span><span class="sticky-buy-price-mobile"><span data-gumroad-field="price">$24</span> (+VAT)</span></span><span class="sticky-buy-meta"><span class="sticky-buy-meta-desktop">+VAT at checkout <span aria-hidden="true">·</span> 7-day money-back guarantee</span><span class="sticky-buy-meta-mobile">Instant PDF download <span aria-hidden="true">·</span> 7-day money-back guarantee</span></span></span><span class="sticky-buy-label sticky-buy-label-desktop">Buy for&nbsp;<span data-gumroad-field="price">$24</span></span><span class="sticky-buy-label sticky-buy-label-mobile">Buy now</span></a>
 
 <!-- HERO -->
 <section class="hero-section">
@@ -368,7 +367,7 @@
         If I could upload one skill directly into your brain, it would be the one I teach in this practical guide.
       </p>
       <div class="btn-row">
-        <a href="https://gumroad.com/checkout?product=bogqv&amp;quantity=1" class="btn-buy">Buy for&nbsp;<span data-gumroad-field="price">$24</span>&nbsp;USD</a>
+        <a href="https://gumroad.com/checkout?product=bogqv&amp;quantity=1" class="btn-buy">Buy for&nbsp;<span data-gumroad-field="price">$24</span></a>
         <a href="#inside" class="btn-ghost">What's inside</a>
       </div>
       <p class="text-xs hero-note">
@@ -609,7 +608,7 @@
     <p class="text-xs tracking-[.2em] uppercase mb-6" style="color:var(--text-dim)">The Intentional Image</p>
     <h2 class="font-bebas-neue final-cta-title">CREATE WITH INTENT.</h2>
     <div>
-      <a href="https://gumroad.com/checkout?product=bogqv&amp;quantity=1" class="btn-buy">Buy for&nbsp;<span data-gumroad-field="price">$24</span>&nbsp;USD</a>
+      <a href="https://gumroad.com/checkout?product=bogqv&amp;quantity=1" class="btn-buy">Buy for&nbsp;<span data-gumroad-field="price">$24</span></a>
     </div>
     <p class="text-xs mt-6" style="color:var(--text-dim); margin-top:32px; top:0;">
       Instant PDF download<span class="details-separator" aria-hidden="true">·</span>VAT calculated at checkout
@@ -770,6 +769,25 @@
         if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setRevealed(card, !card.classList.contains('on')); }
       });
     });
+  })();
+</script>
+<script>
+  (function(){
+    fetch('https://joona3d.gumroad.com/l/the-intentional-image.json',{cache:'no-store'})
+      .then(function(response){
+        if(!response.ok) throw new Error('Gumroad price request failed with status ' + response.status + '.');
+        return response.json();
+      })
+      .then(function(product){
+        var price = product.display_price && product.display_price.price;
+        if(typeof price !== 'string' || !price) throw new Error('Gumroad did not return a localized display price.');
+        document.querySelectorAll('[data-gumroad-field="price"]').forEach(function(element){
+          element.textContent = price;
+        });
+      })
+      .catch(function(error){
+        console.error('Unable to load the localized Gumroad price; showing the default price instead.',error);
+      });
   })();
 </script>
 </body>
